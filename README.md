@@ -113,4 +113,4 @@ Automated-Resume-Parser/
 B.Tech in Computer Science and Engineering (Artificial Intelligence), 2024–2028  
 Rungta College of Engineering and Technology (CSVTU), Bhilai  
 Python Developer Intern — Codec Technologies  
-GitHub: [@suhanapadhi8081](https://github.com/suhanapadhi8081)
+GitHub: https://github.com/suhanapadhi8081
