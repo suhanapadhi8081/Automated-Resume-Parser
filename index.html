@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Resume Parser</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 1060px;
+            margin: 32px auto;
+            padding: 0 16px;
+            color: #1f2937;
+            background: #f9fafb;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin: 0 0 4px 0;
+        }
+        
+        p.sub {
+            color: #6b7280;
+            margin: 0;
+            font-size: 0.92rem;
+        }
+        
+        .badge {
+            background: #e5e7eb;
+            color: #111827;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        
+        .card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        input[type="file"],
+        input[type="text"] {
+            padding: 8px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        button,
+        .btn-link {
+            padding: 8px 14px;
+            background: #111827;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        button:hover,
+        .btn-link:hover {
+            background: #374151;
+        }
+        
+        .btn-outline {
+            background: #fff;
+            color: #111827;
+            border: 1px solid #d1d5db;
+        }
+        
+        .btn-outline:hover {
+            background: #f3f4f6;
+        }
+        
+        .btn-del {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-del:hover {
+            background: #fecaca;
+        }
+        
+        .alert {
+            padding: 10px 12px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        
+        th,
+        td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+        
+        th {
+            background: #f3f4f6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div>
+            <h1>Automated Resume Parser</h1>
+            <p class="sub">Extract candidate profiles from PDF/DOCX resumes and filter records.</p>
+        </div>
+        <span class="badge">Total Records: {{ candidates|length }}</span>
+    </div>
+
+    {% with messages = get_flashed_messages() %} {% if messages %} {% for msg in messages %}
+    <div class="alert">{{ msg }}</div>
+    {% endfor %} {% endif %} {% endwith %}
+
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data" class="row">
+            <input type="file" name="resume" accept=".pdf,.docx" multiple required>
+            <button type="submit">Parse & Save</button> {% if candidates %}
+            <a href="/export" class="btn-link btn-outline">Export CSV</a> {% endif %}
+        </form>
+    </div>
+
+    <div class="card">
+        <form method="GET" class="row" style="margin-bottom: 14px;">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search by name, skill (Python, SQL), education, or role...">
+            <button type="submit">Search</button> {% if query %}<a href="/" class="btn-link btn-outline">Reset</a>{% endif %}
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Contact</th>
+                    <th>Skills</th>
+                    <th>Education</th>
+                    <th>Experience</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in candidates %}
+                <tr>
+                    <td><strong>{{ c.name }}</strong><br><small style="color:#6b7280;">{{ c.filename }}</small></td>
+                    <td>{{ c.email }}<br>{{ c.phone }}</td>
+                    <td>{{ c.skills }}</td>
+                    <td>{{ c.education }}</td>
+                    <td>{{ c.experience }}</td>
+                    <td>
+                        <form method="POST" action="/delete/{{ c.id }}">
+                            <button type="submit" class="btn-del">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center; color:#6b7280;">No parsed resumes yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
