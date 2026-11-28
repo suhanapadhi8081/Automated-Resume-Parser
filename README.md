@@ -56,4 +56,4 @@ GitHub: [@suhanapadhi8081](https://github.com/suhanapadhi8081)
 
 ## License
 
-This project is released under the MIT License. See (LICENSE).
+This project is released under the MIT License. See [LICENSE](LICENSE).
