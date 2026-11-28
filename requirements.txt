@@ -1,0 +1,7 @@
+flask
+flask-sqlalchemy
+spacy
+pdfplumber
+python-docx
+pymupdf
+rapidocr-onnxruntime
