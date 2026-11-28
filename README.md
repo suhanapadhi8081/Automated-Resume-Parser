@@ -60,7 +60,7 @@ Automated-Resume-Parser/
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/suhanapadhi8081/Automated-Resume-Parser.git](https://github.com/suhanapadhi8081/Automated-Resume-Parser.git)
+   git clone https://github.com/suhanapadhi8081/Automated-Resume-Parser/blob/main/README.md
    cd Automated-Resume-Parser
    ```
 
