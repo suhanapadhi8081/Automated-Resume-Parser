@@ -1,38 +1,43 @@
-# Real-Time Stock Market Dashboard
+# Automated Resume Parser
 
-An interactive stock market dashboard built with Python, Streamlit, Pandas, and Plotly to track live stock prices, candlestick trends, and moving averages.
+A web app built with Python and Flask that extracts candidate details from PDF and DOCX resumes and saves them in a searchable SQLite database.
 
 Built during my Python Developer Internship at Codec Technologies.
 
 ## What it does
 
-- Fetches live and historical stock data using `yfinance` for US stocks (`AAPL`, `NVDA`, `TSLA`) and Indian NSE stocks (`RELIANCE.NS`, `TCS.NS`, `INFY.NS`), plus custom ticker search
-- Plots interactive candlestick and trading volume charts with `Plotly`
-- Shows toggleable 20-day and 50-day Simple Moving Averages (SMA)
-- Displays key stats like latest price, daily % change, period high/low, and volume
-- Lets you view recent historical records and download them as a `.csv` file
+- Uploads single or multiple `.pdf` and `.docx` resumes at once
+- Extracts text from normal PDFs using `pdfplumber` and falls back to `RapidOCR` for scanned/image PDFs
+- Pulls out candidate name, email, phone number, technical skills, education, and project/work experience using `spaCy` and regex
+- Stores parsed records in SQLite (`candidates.db`) so you can search by skill, name, or degree
+- Exports all saved records to a `.csv` file
 
 ## Built with
 
-- Python, Streamlit
-- Pandas, yfinance
-- Plotly
+- Python, Flask
+- spaCy, pdfplumber, PyMuPDF, RapidOCR, python-docx
+- SQLAlchemy, SQLite
+- HTML, CSS
 
 ## Project files
 
 ```text
-Real-Time-Stock-Market-Dashboard/
-├── app.py              # Streamlit UI, data fetching, and Plotly charts
+Automated-Resume-Parser/
+├── app.py              # Flask routes, upload handling, search, and CSV export
+├── parser_utils.py     # Text extraction, OCR fallback, and entity parsing
+├── schema.sql          # Database table structure
 ├── requirements.txt    # Required Python packages
-└── README.md
+├── LICENSE             # MIT License
+└── templates/
+    └── index.html      # Web interface
 ```
 
 ## How to run it locally
 
 1. Clone the repo and open the folder:
    ```bash
-   git clone [https://github.com/suhanapadhi8081/Real-Time-Stock-Market-Dashboard.git](https://github.com/suhanapadhi8081/Real-Time-Stock-Market-Dashboard.git)
-   cd Real-Time-Stock-Market-Dashboard
+   git clone [https://github.com/suhanapadhi8081/Automated-Resume-Parser.git](https://github.com/suhanapadhi8081/Automated-Resume-Parser.git)
+   cd Automated-Resume-Parser
    ```
 
 2. Create a virtual environment and install packages:
@@ -40,18 +45,21 @@ Real-Time-Stock-Market-Dashboard/
    python -m venv venv
    venv\Scripts\activate
    pip install -r requirements.txt
+   python -m spacy download en_core_web_sm
    ```
 
-3. Run the app:
+3. Start the server:
    ```bash
-   streamlit run app.py
+   python app.py
    ```
-   Open `http://localhost:8501` in your browser.
+   Open `http://127.0.0.1:5000` in your browser.
 
 ## Author
 
 **Suhana Padhi**  
-B.Tech CSE (AI), Rungta College of Engineering and Technology, Bhilai (2024–2028)  
+B.Tech in Computer Science and Engineering (Artificial Intelligence), 2024–2028  
+Rungta College of Engineering and Technology (CSVTU), Bhilai  
+Python Developer Intern — Codec Technologies  
 GitHub: [@suhanapadhi8081](https://github.com/suhanapadhi8081)
 
 ## License
